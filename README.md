@@ -6,7 +6,7 @@ engineers, quantity surveyors and construction professionals.
 
 ## Live Application
 
-https://gksailesh.github.io/civilcalc-india/
+https://civilcalclabs.github.io/civilcalc-india/
 
 ## Features
 
