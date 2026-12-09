@@ -23,6 +23,12 @@ https://civilcalclabs.github.io/civilcalc-india/
 - CSV export
 - Responsive web interface
 
+## Language support
+
+English is the default. Select తెలుగు (Telugu) using the language selector to translate calculator names, labels and instructions. The choice is saved in your browser when local storage is available. Search works with both English and Telugu calculator names. Formulas, result units and CSV data remain unchanged.
+
+To verify translation coverage and language preferences, run `node tests/i18n.test.cjs` from the repository root.
+
 ## Getting Started
 
 Open the live application in your web browser.

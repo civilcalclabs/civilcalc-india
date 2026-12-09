@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CivilCalc India</title><style> *{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#eef2f6;color:#17283a}header{background:#132b40;color:white;padding:30px}main{max-width:1200px;margin:auto;padding:20px}h1,h2{margin:0 0 12px}button,input,select{font:inherit;padding:10px;border:1px solid #9aaabd;border-radius:8px}button{cursor:pointer;background:#176b78;color:white}input,select{width:100%;background:inherit;color:inherit}label{display:block;margin:10px 0}small{display:block;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}section{background:white;padding:20px;border-radius:12px;border:1px solid #cbd5e1}output{display:block;margin-top:12px;white-space:pre-wrap;font-weight:bold}body.dark{background:#101b28;color:#e6edf5}.dark section{background:#203246}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select{flex:1;min-width:160px}footer{padding:20px;text-align:center}a{color:inherit}</style><header><h1>CivilCalc India</h1><p>Open-source construction estimation toolkit · v0.2.0</p><button id="theme">Toggle dark mode</button></header><main><p>Preliminary estimates only. Verify measurements, assumptions and results before use. Not a structural design tool.</p><div class="toolbar"><input id="search" aria-label="Search calculators" placeholder="Search calculators"><select id="category" aria-label="Category"><option>All</option><option>Materials</option><option>Earthwork</option><option>Cost</option><option>Units</option></select></div><div class="grid" id="grid"></div><h2 style="margin-top:30px">Calculation history</h2><p>Stored in this browser only.</p><button id="export">Export CSV</button> <button id="clear">Clear history</button><div id="history"></div></main><footer><a href="https://github.com/gksailesh/civilcalc-india">Source code and issue reports</a> · MIT license</footer><script>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CivilCalc India</title><style> *{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#eef2f6;color:#17283a}header{background:#132b40;color:white;padding:30px}main{max-width:1200px;margin:auto;padding:20px}h1,h2{margin:0 0 12px}button,input,select{font:inherit;padding:10px;border:1px solid #9aaabd;border-radius:8px}button{cursor:pointer;background:#176b78;color:white}input,select{width:100%;background:inherit;color:inherit}label{display:block;margin:10px 0}small{display:block;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}section{background:white;padding:20px;border-radius:12px;border:1px solid #cbd5e1}output{display:block;margin-top:12px;white-space:pre-wrap;font-weight:bold}body.dark{background:#101b28;color:#e6edf5}.dark section{background:#203246}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select{flex:1;min-width:160px}footer{padding:20px;text-align:center}a{color:inherit}
+.language-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.language-picker select{width:auto;max-width:100%;color:#17283a;background:#fff}.language-picker select:focus-visible{outline:3px solid #90caf9;outline-offset:2px}
+</style><header><h1>CivilCalc India</h1><p>Open-source construction estimation toolkit · v0.2.0</p><button id="theme">Toggle dark mode</button><label class="language-picker" for="language"><span id="language-label">Language</span><select id="language"><option value="en" lang="en">English</option><option value="te" lang="te">తెలుగు</option></select></label></header><main><p>Preliminary estimates only. Verify measurements, assumptions and results before use. Not a structural design tool.</p><div class="toolbar"><input id="search" aria-label="Search calculators" placeholder="Search calculators"><select id="category" aria-label="Category"><option>All</option><option>Materials</option><option>Earthwork</option><option>Cost</option><option>Units</option></select></div><p id="no-results" role="status" hidden>No calculators found.</p><div class="grid" id="grid"></div><h2 style="margin-top:30px">Calculation history</h2><p>Stored in this browser only.</p><button id="export">Export CSV</button> <button id="clear">Clear history</button><div id="history"></div></main><footer><a href="https://github.com/gksailesh/civilcalc-india">Source code and issue reports</a> · MIT license</footer><script src="i18n.js"></script><script>
 const f=(x,u)=>Number.isFinite(x)?`${Number(x.toFixed(4)).toLocaleString('en-IN',{maximumFractionDigits:4})} ${u}`:'Result exceeds numeric range';
 const volume=([l,w,d])=>l*w*d;
 const dims=['Length (m)','Width (m)','Depth (m)'];
@@ -22,4 +24,69 @@ const C=[
 ['Acres to gajalu','Units',['Acres'],'1 acre = 4840 sq yd',([a])=>f(a*4840,'gajalu')],
 ['Material cost','Cost',['Quantity','Unit rate (₹)'],'Quantity × unit rate',([q,r])=>f(q*r,'INR')]
 ];
-let H=[];try{H=JSON.parse(localStorage.getItem('civilcalc-history')||'[]');if(!Array.isArray(H))H=[]}catch{}const $=id=>document.getElementById(id);function save(){try{localStorage.setItem('civilcalc-history',JSON.stringify(H))}catch{}$('history').replaceChildren(...H.slice(0,20).map(r=>{let p=document.createElement('p');p.textContent=r.join(' | ');return p}))}function render(){ $('grid').replaceChildren();C.forEach(([name,cat,fields,formula,calc])=>{if(!name.toLowerCase().includes($('search').value.toLowerCase())||($('category').value!=='All'&&$('category').value!==cat))return;let s=document.createElement('section');s.innerHTML=`<h2>${name}</h2><small>${formula}</small><form>${fields.map(x=>`<label>${x}<input type="number" step="any" min="0" required></label>`).join('')}<button>Calculate</button></form><output aria-live="polite"></output>`;s.querySelector('form').onsubmit=e=>{e.preventDefault();let v=[...s.querySelectorAll('input')].map(x=>x.valueAsNumber);let o=s.querySelector('output');if(v.some((x,i)=>!Number.isFinite(x)||x<0||(x===0&&!['Wastage (%)','Occupied volume (m³)','Rise (m)'].includes(fields[i])))){o.textContent='Enter valid positive measurements.';return}o.textContent=calc(v);H.unshift([new Date().toISOString(),name,v.join('; '),o.textContent]);H=H.slice(0,100);save()};$('grid').append(s)})} $('search').oninput=render;$('category').onchange=render;$('theme').onclick=()=>document.body.classList.toggle('dark');$('clear').onclick=()=>{H=[];save()};$('export').onclick=()=>{let csv=[['Date','Calculator','Inputs','Result'],...H].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='civilcalc-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};render();save();</script></html>
+let H=[];try{H=JSON.parse(localStorage.getItem('civilcalc-history')||'[]');if(!Array.isArray(H))H=[]}catch{}const $=id=>document.getElementById(id);function save(){try{localStorage.setItem('civilcalc-history',JSON.stringify(H))}catch{}renderHistory()}
+let language = 'en';
+try { language = CivilCalcI18n.readLanguage(localStorage); } catch { /* Storage is optional. */ }
+const translate = text => CivilCalcI18n.t(text, language);
+function mark(element, key = element.textContent.trim().replace(/\s+/g, ' ')) {
+  element.dataset.i18n = key;
+  element.textContent = translate(key);
+}
+function updateLanguage() {
+  document.documentElement.lang = language;
+  $('language').value = language;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = translate(el.dataset.i18n); });
+  $('search').placeholder = translate('Search calculators');
+  $('search').setAttribute('aria-label', translate('Search calculators'));
+  $('category').setAttribute('aria-label', translate('Category'));
+  renderHistory();
+}
+// Keep the original category values and calculator keys independent of UI language.
+for (const option of $('category').options) {
+  option.value = option.textContent;
+  mark(option);
+}
+for (const selector of ['header p', '#theme', '#language-label', 'main > p:first-child', 'main > h2', 'main > h2 + p', '#export', '#clear', 'footer a', '#no-results']) {
+  mark(document.querySelector(selector));
+}
+$('language').onchange = () => {
+  language = CivilCalcI18n.normalizeLanguage($('language').value);
+  try { CivilCalcI18n.writeLanguage(localStorage, language); } catch { /* Storage is optional. */ }
+  updateLanguage(); // No re-render: preserve typed values, focus and displayed results.
+};
+function renderHistory() {
+  $('history').replaceChildren(...H.slice(0,20).map(r => {
+    const p = document.createElement('p');
+    p.textContent = [r[0], translate(r[1]), r[2], translate(r[3])].join(' | ');
+    return p;
+  }));
+}
+function render(){
+  $('grid').replaceChildren();
+  C.forEach(([name,cat,fields,formula,calc])=>{
+    if(!CivilCalcI18n.matches(name, $('search').value) || ($('category').value !== 'All' && $('category').value !== cat)) return;
+    const s = document.createElement('section');
+    s.innerHTML = '<h2></h2><small></small><form>' + fields.map(() => '<label><span></span><input type="number" step="any" min="0" required></label>').join('') + '<button>Calculate</button></form><output aria-live="polite"></output>';
+    mark(s.querySelector('h2'), name);
+    mark(s.querySelector('small'), formula);
+    s.querySelectorAll('label span').forEach((el, i) => mark(el, fields[i]));
+    mark(s.querySelector('button'), 'Calculate');
+    s.querySelector('form').onsubmit = e => {
+      e.preventDefault();
+      const v = [...s.querySelectorAll('input')].map(x => x.valueAsNumber);
+      const o = s.querySelector('output');
+      if(v.some((x,i)=>!Number.isFinite(x)||x<0||(x===0&&!['Wastage (%)','Occupied volume (m³)','Rise (m)'].includes(fields[i])))) {
+        mark(o, 'Enter valid positive measurements.');
+        return;
+      }
+      const result = calc(v);
+      mark(o, result);
+      H.unshift([new Date().toISOString(), name, v.join('; '), result]);
+      H = H.slice(0,100);
+      save();
+    };
+    $('grid').append(s);
+  });
+  $('no-results').hidden = $('grid').childElementCount !== 0;
+}
+$('search').oninput=render;$('category').onchange=render;$('theme').onclick=()=>document.body.classList.toggle('dark');$('clear').onclick=()=>{H=[];save()};$('export').onclick=()=>{let csv=[['Date','Calculator','Inputs','Result'],...H].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='civilcalc-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};updateLanguage();render();save();</script></html>
