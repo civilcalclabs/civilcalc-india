@@ -77,6 +77,28 @@ in actual construction projects.
 
 Sailesh
 
+## Testing
+
+The project includes 18 automated calculator tests.
+
+To run the tests locally, install Node.js and execute:
+
+    node tests/calculators.test.cjs
+
+### Latest Test Results
+
+- Total test cases: 18
+- Passed: 18
+- Failed: 0
+- Environment: Windows, Node.js v26.15.0
+- Test date: December 9, 2026
+
+GitHub Actions execution is currently blocked by
+an account billing restriction.
+
+These tests verify sample calculation outputs,
+not comprehensive engineering safety.
+
 ## License
 
 This project is licensed under the MIT License.
