@@ -75,7 +75,7 @@ in actual construction projects.
 
 ## Maintainer
 
-Sailesh
+CivilCalc Labs
 
 ## Testing
 
