@@ -1,224 +1,25 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CivilCalc India</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
-}
-header {
-  background: #0f172a;
-  color: white;
-  padding: 40px 20px;
-  text-align: center;
-}
-header p { color: #cbd5e1; }
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 24px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-}
-.card {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 24px;
-}
-h2 { font-size: 20px; margin-top: 0; }
-label {
-  display: block;
-  margin-top: 12px;
-  font-size: 14px;
-}
-input, select {
-  width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 16px;
-}
-button {
-  width: 100%;
-  background: #2563eb;
-  color: white;
-  padding: 12px;
-  border: 0;
-  border-radius: 8px;
-  margin-top: 16px;
-  cursor: pointer;
-  font-size: 15px;
-}
-button:hover { background: #1d4ed8; }
-.result {
-  background: #eff6ff;
-  padding: 15px;
-  border-radius: 8px;
-  margin-top: 15px;
-  font-weight: bold;
-  white-space: pre-line;
-}
-small { color: #64748b; }
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #64748b;
-  font-size: 14px;
-}
-a { color: #2563eb; }
-</style>
-</head>
-<body>
-<header>
-  <h1>CivilCalc India</h1>
-  <p>Open-source civil engineering calculators</p>
-  <p>Free. Simple. Accessible to everyone.</p>
-</header>
-<main>
-  <h2>Engineering Toolkit</h2>
-  <p>Select a calculator and enter your measurements.</p>
-  <div class="grid" id="calculators"></div>
-</main>
-<footer>
-  <p>CivilCalc India | MIT License | Version 0.1.0</p>
-  <p>Developed by Sailesh</p>
-  <p>
-    <a href="https://github.com/gksailesh/civilcalc-india">
-      View source code on GitHub
-    </a>
-  </p>
-  <p>For preliminary estimates and educational use.
-  Verify all results before construction.</p>
-</footer>
-<script>
-const calculators = [
-  {
-    name: "Concrete Volume",
-    fields: ["Length (m)", "Width (m)", "Depth (m)"],
-    formula: "Volume = Length × Width × Depth",
-    calculate: ([l,w,d]) =>
-      `${(l*w*d).toFixed(3)} m³ of concrete`
-  },
-  {
-    name: "Steel Weight",
-    fields: ["Bar diameter (mm)", "Total length (m)"],
-    formula: "Weight ≈ D² × L / 162",
-    calculate: ([d,l]) =>
-      `${(d*d*l/162).toFixed(2)} kg of steel`
-  },
-  {
-    name: "Brickwork Estimation",
-    fields: [
-      "Net wall length (m)",
-      "Wall height (m)",
-      "Wall thickness (m)",
-      "Nominal brick length (mm)",
-      "Nominal brick width (mm)",
-      "Nominal brick height (mm)"
-    ],
-    formula: "Wall volume / nominal brick volume including mortar",
-    calculate: ([l,h,t,bl,bw,bh]) =>
-      `${Math.ceil(l*h*t/(bl*bw*bh/1e9))} bricks (approx.)`
-  },
-  {
-    name: "Excavation Volume",
-    fields: ["Length (m)", "Width (m)", "Depth (m)"],
-    formula: "Volume = Length × Width × Depth",
-    calculate: ([l,w,d]) =>
-      `${(l*w*d).toFixed(3)} m³ of excavation`
-  },
-  {
-    name: "Plastering Estimation",
-    fields: ["Net wall area (m²)", "Plaster thickness (mm)"],
-    formula: "Wet mortar volume = Area × Thickness",
-    calculate: ([a,t]) =>
-      `${(a*t/1000).toFixed(3)} m³ of wet mortar`
-  },
-  {
-    name: "Floor Tile Estimation",
-    fields: [
-      "Floor area (m²)",
-      "Tile length (mm)",
-      "Tile width (mm)",
-      "Wastage (%)"
-    ],
-    formula: "Floor area / tile area, including wastage",
-    calculate: ([a,l,w,p]) =>
-      `${Math.ceil(a/(l*w/1e6)*(1+p/100))} tiles`
-  },
-  {
-    name: "Construction Cost",
-    fields: [
-      "Total built-up area (sq ft)",
-      "Construction rate (₹/sq ft)"
-    ],
-    formula: "Cost = Built-up area × Rate",
-    calculate: ([a,r]) =>
-      `₹${(a*r).toLocaleString("en-IN", {
-        maximumFractionDigits: 2
-      })}`
-  },
-  {
-    name: "Land Area Converter",
-    fields: ["Area (square yards / gajalu)"],
-    formula: "1 square yard = 9 sq ft = 0.83612736 m²",
-    calculate: ([a]) =>
-      `${(a*9).toFixed(2)} sq ft\n` +
-      `${(a*0.83612736).toFixed(2)} m²\n` +
-      `${(a/4840).toFixed(6)} acres`
-  }
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CivilCalc India</title><style> *{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#eef2f6;color:#17283a}header{background:#132b40;color:white;padding:30px}main{max-width:1200px;margin:auto;padding:20px}h1,h2{margin:0 0 12px}button,input,select{font:inherit;padding:10px;border:1px solid #9aaabd;border-radius:8px}button{cursor:pointer;background:#176b78;color:white}input,select{width:100%;background:inherit;color:inherit}label{display:block;margin:10px 0}small{display:block;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}section{background:white;padding:20px;border-radius:12px;border:1px solid #cbd5e1}output{display:block;margin-top:12px;white-space:pre-wrap;font-weight:bold}body.dark{background:#101b28;color:#e6edf5}.dark section{background:#203246}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select{flex:1;min-width:160px}footer{padding:20px;text-align:center}a{color:inherit}</style><header><h1>CivilCalc India</h1><p>Open-source construction estimation toolkit · v0.2.0</p><button id="theme">Toggle dark mode</button></header><main><p>Preliminary estimates only. Verify measurements, assumptions and results before use. Not a structural design tool.</p><div class="toolbar"><input id="search" aria-label="Search calculators" placeholder="Search calculators"><select id="category" aria-label="Category"><option>All</option><option>Materials</option><option>Earthwork</option><option>Cost</option><option>Units</option></select></div><div class="grid" id="grid"></div><h2 style="margin-top:30px">Calculation history</h2><p>Stored in this browser only.</p><button id="export">Export CSV</button> <button id="clear">Clear history</button><div id="history"></div></main><footer><a href="https://github.com/gksailesh/civilcalc-india">Source code and issue reports</a> · MIT license</footer><script>
+const f=(x,u)=>Number.isFinite(x)?`${Number(x.toFixed(4)).toLocaleString('en-IN',{maximumFractionDigits:4})} ${u}`:'Result exceeds numeric range';
+const volume=([l,w,d])=>l*w*d;
+const dims=['Length (m)','Width (m)','Depth (m)'];
+const C=[
+['Concrete volume','Materials',dims,'L × W × D',v=>f(volume(v),'m³')],
+['Steel weight','Materials',['Diameter (mm)','Total length (m)'],'D² × L / 162; approximate',([d,l])=>f(d*d*l/162,'kg')],
+['Brickwork','Materials',['Net wall volume (m³)','Nominal brick length (mm)','Nominal brick width (mm)','Nominal brick height (mm)'],'Nominal dimensions include mortar joints',([v,l,w,h])=>f(Math.ceil(v*1e9/(l*w*h)),'bricks')],
+['Excavation','Earthwork',dims,'Rectangular excavation: L × W × D',v=>f(volume(v),'m³')],
+['Plaster mortar','Materials',['Net area (m²)','Thickness (mm)'],'Wet volume = area × thickness',([a,t])=>f(a*t/1000,'m³')],
+['Floor tiles','Materials',['Area (m²)','Tile length (mm)','Tile width (mm)','Wastage (%)'],'Round up after adding wastage',([a,l,w,p])=>f(Math.ceil(a*1e6/(l*w)*(1+p/100)-1e-10),'tiles')],
+['Construction cost','Cost',['Built-up area (sq ft)','Rate (₹/sq ft)'],'Area × rate; exclusions depend on rate',([a,r])=>f(a*r,'INR')],
+['Land conversion','Units',['Area (gajalu / sq yd)'],'1 sq yd = 9 sq ft; 4840 sq yd = 1 acre',([a])=>[f(a*9,'sq ft'),f(a*.83612736,'m²'),f(a/4840,'acres')].join('\n')],
+['Paint quantity','Materials',['Net area (m²)','Number of coats','Coverage (m²/L per coat)'],'Area × coats / coverage',([a,n,c])=>f(a*n/c,'L')],
+['Cement bags','Materials',['Cement mass (kg)','Bag mass (kg)'],'Round up mass / bag mass',([m,b])=>f(Math.ceil(m/b),'bags')],
+['Aggregate mass','Materials',['Volume (m³)','Bulk density (kg/m³)'],'Volume × user supplied bulk density',([v,d])=>f(v*d,'kg')],
+['Backfill','Earthwork',['Excavation volume (m³)','Occupied volume (m³)'],'Difference; excludes compaction adjustment',([a,b])=>b>a?'Occupied volume cannot exceed excavation':f(a-b,'m³')],
+['Circular column volume','Materials',['Diameter (m)','Height (m)','Number of columns'],'π × D² / 4 × H × N',([d,h,n])=>f(Math.PI*d*d*h*n/4,'m³')],
+['Formwork area','Materials',['Column width (m)','Column depth (m)','Height (m)'],'Four vertical faces only',([w,d,h])=>f(2*(w+d)*h,'m²')],
+['Slope','Earthwork',['Rise (m)','Horizontal run (m)'],'Rise / run × 100',([r,l])=>f(r/l*100,'%')],
+['Square feet to square metres','Units',['Area (sq ft)'],'1 sq ft = 0.09290304 m²',([a])=>f(a*.09290304,'m²')],
+['Acres to gajalu','Units',['Acres'],'1 acre = 4840 sq yd',([a])=>f(a*4840,'gajalu')],
+['Material cost','Cost',['Quantity','Unit rate (₹)'],'Quantity × unit rate',([q,r])=>f(q*r,'INR')]
 ];
-
-const grid = document.getElementById("calculators");
-
-calculators.forEach((calc,i) => {
-  const card = document.createElement("section");
-  card.className = "card";
-  card.innerHTML = `
-    <h2>${calc.name}</h2>
-    <small>${calc.formula}</small>
-    ${calc.fields.map((field,j) => `
-      <label for="input-${i}-${j}">${field}</label>
-      <input id="input-${i}-${j}"
-        type="number" min="0" step="any"
-        placeholder="Enter value">
-    `).join("")}
-    <button type="button">Calculate</button>
-    <div class="result" aria-live="polite">
-      Result will appear here
-    </div>
-  `;
-  card.querySelector("button").addEventListener("click", () => {
-    const inputs = [...card.querySelectorAll("input")];
-    const values = inputs.map(input => Number(input.value));
-    const result = card.querySelector(".result");
-    const invalid = inputs.some((input,j) =>
-      input.value.trim() === "" ||
-      !Number.isFinite(values[j]) ||
-      values[j] < 0 ||
-      (values[j] === 0 &&
-       calc.fields[j] !== "Wastage (%)")
-    );
-    if (invalid) {
-      result.textContent = "Please enter valid measurements.";
-      return;
-    }
-    result.textContent = calc.calculate(values);
-  });
-  grid.appendChild(card);
-});
-</script>
-</body>
-</html>
+let H=[];try{H=JSON.parse(localStorage.getItem('civilcalc-history')||'[]');if(!Array.isArray(H))H=[]}catch{}const $=id=>document.getElementById(id);function save(){try{localStorage.setItem('civilcalc-history',JSON.stringify(H))}catch{}$('history').replaceChildren(...H.slice(0,20).map(r=>{let p=document.createElement('p');p.textContent=r.join(' | ');return p}))}function render(){ $('grid').replaceChildren();C.forEach(([name,cat,fields,formula,calc])=>{if(!name.toLowerCase().includes($('search').value.toLowerCase())||($('category').value!=='All'&&$('category').value!==cat))return;let s=document.createElement('section');s.innerHTML=`<h2>${name}</h2><small>${formula}</small><form>${fields.map(x=>`<label>${x}<input type="number" step="any" min="0" required></label>`).join('')}<button>Calculate</button></form><output aria-live="polite"></output>`;s.querySelector('form').onsubmit=e=>{e.preventDefault();let v=[...s.querySelectorAll('input')].map(x=>x.valueAsNumber);let o=s.querySelector('output');if(v.some((x,i)=>!Number.isFinite(x)||x<0||(x===0&&!['Wastage (%)','Occupied volume (m³)','Rise (m)'].includes(fields[i])))){o.textContent='Enter valid positive measurements.';return}o.textContent=calc(v);H.unshift([new Date().toISOString(),name,v.join('; '),o.textContent]);H=H.slice(0,100);save()};$('grid').append(s)})} $('search').oninput=render;$('category').onchange=render;$('theme').onclick=()=>document.body.classList.toggle('dark');$('clear').onclick=()=>{H=[];save()};$('export').onclick=()=>{let csv=[['Date','Calculator','Inputs','Result'],...H].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='civilcalc-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};render();save();</script></html>
